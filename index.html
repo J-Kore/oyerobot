@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OyeRobot · SILABOS</title>
+  <link rel="icon" type="image/svg+xml" href="oyerobot-insignia.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ MENÚ ============ -->
+<div id="menu" class="menu-overlay">
+  <div class="menu-card">
+    <span class="badge">SILABOS</span>
+    <img class="robot-hero" src="oyerobot-insignia.svg" alt="OyeRobot">
+    <h1><span class="oye">Oye</span><span class="robot">Robot</span></h1>
+    <p class="tag">Dale órdenes por voz: muévelo, coge objetos y entrégalos</p>
+    <button id="btnJugar" class="mbtn play">▶️ Jugar desde el nivel 1<small>Empieza de cero y avanza</small></button>
+    <button id="btnContinuar" class="mbtn play" style="display:none">⏩ Continuar en el nivel <span id="contNivel">1</span><small>Sigue donde lo dejaste</small></button>
+    <button id="btnAyuda" class="mbtn">📚 Cómo se juega<small>Comandos y ejemplos</small></button>
+    <button id="btnProgreso" class="mbtn">🏆 Mi progreso<small>Nivel alcanzado y récord</small></button>
+    <div class="menu-foot">
+      <span class="badge sm">v1.0 · Silabos</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ JUEGO ============ -->
+<div id="juego" style="display:none">
+  <div class="ghead">
+    <div class="hl">
+      <img src="oyerobot-insignia.svg" width="26" height="26" alt="">
+      <span class="gtitle"><span class="oye">Oye</span><span class="robot">Robot</span></span>
+    </div>
+    <div class="hud">
+      <span class="pill">NIVEL <b id="hudNivel">1</b></span>
+      <span class="pill">PUNTOS <b id="hudPuntos">0</b></span>
+      <span class="pill streak" id="hudRachaPill">RACHA <b id="hudRacha">×1</b></span>
+      <button id="btnSonido" class="mini" aria-label="Activar o silenciar sonido">🔊</button>
+      <button class="mini volverMenu" aria-label="Volver al menú">🏠 Menú</button>
+    </div>
+  </div>
+
+  <div class="mision"><span class="mt">📣 MISIÓN</span><span class="mx" id="misionTexto"></span></div>
+
+  <div class="voicebar">
+    <button id="btnVoz">🎤 Hablar</button>
+    <form id="txtForm" class="txtform">
+      <input id="txtComando" type="text" placeholder="…o escribe el comando aquí" aria-label="Escribir comando">
+      <button type="submit">➤</button>
+    </form>
+    <div class="vstatus"><span id="vozEstado">🤖 ¡Hola!</span> <span class="vu">Te he oído: <b id="vozUltima">–</b></span></div>
+  </div>
+  <div id="avisoNavegador" class="aviso" style="display:none" role="status">
+    <span id="avisoTexto"></span>
+    <button id="avisoCerrar" aria-label="Cerrar aviso">✕</button>
+  </div>
+
+  <div class="scene-wrap">
+    <div id="escena" class="escena"></div>
+    <div class="cmdchips">
+      <span class="t">COMANDOS · MÁS COMPLEJO = MÁS PUNTOS</span>
+      <span class="chip"><b>sube</b> / <b>baja</b> / <b>ve a la derecha</b><span class="pts">+5</span></span>
+      <span class="chip hi"><b>ve hacia</b> María · <b>ponte al lado de</b> la silla<span class="pts">+15</span></span>
+      <span class="chip"><b>coge</b> la llave · <b>tómala</b><span class="pts">+10</span></span>
+      <span class="chip hi"><b>dásela</b> a María<span class="pts">+25</span></span>
+      <span class="chip hi"><b>ponla en</b> el baúl <b>de</b> Pepe<span class="pts">+25</span></span>
+      <span class="chip hi"><b>no la pongas</b> en…<span class="pts">+30</span></span>
+      <span class="chip"><b>suéltalo</b> (deja el objeto)<span class="pts">+5</span></span>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+</div>
+
+<!-- ============ NIVEL SUPERADO ============ -->
+<div id="lvlModal" class="lvl-overlay" style="display:none">
+  <div class="lvl-card">
+    <span class="badge sm"><img src="oyerobot-insignia.svg" width="24" height="24" alt="">OYEROBOT</span>
+    <h2 id="lvlTitulo">🎉 ¡NIVEL SUPERADO!</h2>
+    <div class="stars" id="lvlEstrellas">⭐⭐⭐</div>
+    <div class="lvlstats" id="lvlStats"></div>
+    <button id="btnSiguiente" class="next">➡️ SIGUIENTE NIVEL</button>
+    <button id="btnRepetir" class="ghostb">🔄 Repetir nivel</button>
+    <button class="ghostb volverMenu">🏠 Volver al menú</button>
+  </div>
+</div>
+
+<!-- ============ CÓMO SE JUEGA ============ -->
+<div id="ayuda" class="panel-page" style="display:none">
+  <div class="panel-card">
+    <span class="badge sm"><img src="oyerobot-insignia.svg" width="24" height="24" alt="">OYEROBOT</span>
+    <h2>📚 Cómo se juega</h2>
+    <h3>🎯 Tu misión</h3>
+    <p>En cada nivel, el juego te pide llevar un objeto a una persona o a su baúl. Guía al robot <strong>hablando en español</strong> (o escribiendo el comando).</p>
+    <h3>🗣️ Muévelo</h3>
+    <p>Paso a paso: <strong>«sube»</strong>, <strong>«baja»</strong>, <strong>«ve a la izquierda»</strong>, <strong>«avanza»</strong> (+5).<br>
+    Con preposiciones, ¡vale más!: <strong>«ve hacia María»</strong>, <strong>«ponte al lado de la silla»</strong>, <strong>«acércate a la llave»</strong> (+15).</p>
+    <h3>🧲 Coge y entrega</h3>
+    <p><strong>«Coge la manzana»</strong> o <strong>«tómala»</strong> (+10) cuando estés al lado.<br>
+    <strong>«Dásela a María»</strong> (+25) si la misión es en mano, o <strong>«ponla en el baúl de Pepe»</strong> (+25) si va al baúl.<br>
+    ¿Te equivocas de objeto? <strong>«Suéltalo»</strong> y a por otro.</p>
+    <h3>⚡ Trucos de puntuación</h3>
+    <p>Encadena comandos correctos para subir la <strong>racha</strong> (×2, ×3, ×4). El <strong>imperativo negativo</strong> («no la pongas en el baúl») da +30 una vez por nivel. Cuida los pronombres: el robot te avisa si dices «dáselo» cuando el objeto es femenino 😉.</p>
+    <h3>🧱 Obstáculos</h3>
+    <p>Los muebles bloquean el paso: el robot los rodea solo si usas «ve hacia…», pero paso a paso tendrás que esquivarlos tú.</p>
+    <button class="ghostb volverMenu">🏠 Volver al menú</button>
+  </div>
+</div>
+
+<!-- ============ MI PROGRESO ============ -->
+<div id="progreso" class="panel-page" style="display:none">
+  <div class="panel-card centrado">
+    <span class="badge sm"><img src="oyerobot-insignia.svg" width="24" height="24" alt="">OYEROBOT</span>
+    <h2>🏆 Mi progreso</h2>
+    <div class="prog-grid">
+      <div class="prog-cell"><div class="num" id="progNivel">1</div><div class="lbl2">Nivel alcanzado</div></div>
+      <div class="prog-cell"><div class="num" id="progRecord">0</div><div class="lbl2">Récord de puntos</div></div>
+    </div>
+    <p class="nota">Los niveles son infinitos: se generan automáticamente y cada vez hay más objetos, personajes y muebles.</p>
+    <button class="ghostb volverMenu">🏠 Volver al menú</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>

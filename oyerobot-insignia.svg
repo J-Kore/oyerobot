@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <radialGradient id="orHaloC" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00C8FF" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#00C8FF" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#00C8FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orHaloF" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF2DA6" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#FF2DA6" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FF2DA6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orStar" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#FF2DA6"/>
+      <stop offset="100%" stop-color="#FF2DA6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="orSoft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="1.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- fondo circular oscuro, hermano de la insignia de Orión -->
+  <circle cx="60" cy="60" r="60" fill="#0A0A12"/>
+  <circle cx="60" cy="60" r="59" fill="none" stroke="#A855F7" stroke-opacity="0.3" stroke-width="1"/>
+
+  <!-- halos -->
+  <circle cx="60" cy="34" r="26" fill="url(#orHaloF)"/>
+  <circle cx="60" cy="70" r="34" fill="url(#orHaloC)"/>
+
+  <!-- antena con estrella (guiño a la constelación) -->
+  <line x1="60" y1="30" x2="60" y2="42" stroke="#A855F7" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="60" cy="27" r="4.5" fill="url(#orStar)" filter="url(#orSoft)"/>
+  <circle cx="60" cy="27" r="8" fill="url(#orStar)" opacity="0.4"/>
+
+  <!-- cabeza del robot -->
+  <rect x="34" y="42" width="52" height="42" rx="11"
+        fill="rgba(0,200,255,0.07)" stroke="#00C8FF" stroke-width="3" filter="url(#orSoft)"/>
+
+  <!-- orejas/altavoces: OYE -->
+  <rect x="24" y="55" width="7" height="16" rx="3.5" fill="none" stroke="#FF2DA6" stroke-width="2.5" filter="url(#orSoft)"/>
+  <rect x="89" y="55" width="7" height="16" rx="3.5" fill="none" stroke="#FF2DA6" stroke-width="2.5" filter="url(#orSoft)"/>
+  <!-- ondas de sonido entrando -->
+  <path d="M 16 58 q 4 5 0 10" fill="none" stroke="#FF2DA6" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+  <path d="M 104 58 q -4 5 0 10" fill="none" stroke="#FF2DA6" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- ojos -->
+  <circle cx="48" cy="59" r="5" fill="#00C8FF" filter="url(#orSoft)"/>
+  <circle cx="72" cy="59" r="5" fill="#00C8FF" filter="url(#orSoft)"/>
+  <circle cx="49.5" cy="57.5" r="1.6" fill="#F4F4FF"/>
+  <circle cx="73.5" cy="57.5" r="1.6" fill="#F4F4FF"/>
+
+  <!-- boca: sonrisa-ecualizador -->
+  <g stroke="#FACC15" stroke-width="2.5" stroke-linecap="round" filter="url(#orSoft)">
+    <line x1="48" y1="73" x2="48" y2="76"/>
+    <line x1="55" y1="71" x2="55" y2="78"/>
+    <line x1="62" y1="72.5" x2="62" y2="76.5"/>
+    <line x1="69" y1="70" x2="69" y2="79"/>
+  </g>
+</svg>
